@@ -195,7 +195,6 @@
             <h2>${modulesData.length}-Module Learning Track</h2>
             <p>Structured mathematics study notes with embedded graph tools inside Modules 2 &amp; 4.</p>
           </div>
-          <button type="button" id="home-about-btn" class="btn btn-sm">${icon('sparkles', 14)}<span>Customize Base Model</span></button>
         </div>
 
         <section class="bento-modules">${modulesHtml}</section>
@@ -279,7 +278,6 @@
     container.querySelector('#home-graph-lab').onclick = () => store.navigate('/graph-lab');
     container.querySelector('#home-question-paper').onclick = () => store.navigate('/pyq');
     container.querySelector('#home-mock-test').onclick = () => store.navigate('/mock-test');
-    container.querySelector('#home-about-btn').onclick = () => store.navigate('/about');
     container.querySelectorAll('.mod-card-nav').forEach((card) => {
       card.onclick = () => store.navigate(`/module/${card.dataset.mod}`);
     });
