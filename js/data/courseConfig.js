@@ -87,7 +87,6 @@ const courseConfig = {
   ],
   footer: {
     copyright: '© 2026 SAC LEARN · Mathematics for Information Science (GAMAT101)',
-    note: 'Edit files in src/data/ to customize modules, notes, question papers, formulas, and quizzes.',
   },
 };
 

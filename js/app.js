@@ -8,8 +8,7 @@
     { label: 'Formulas', route: '#/formulas', match: (h) => h.startsWith('#/formulas'), icon: 'file-text' },
     { label: 'Mind Map', route: '#/mindmap', match: (h) => h.startsWith('#/mindmap'), icon: 'git-branch' },
     { label: 'Flashcards', route: '#/flashcards', match: (h) => h.startsWith('#/flashcards'), icon: 'layers' },
-    { label: 'Quiz', route: '#/quiz', match: (h) => h.startsWith('#/quiz'), icon: 'help-circle' },
-    { label: 'Guide', route: '#/about', match: (h) => h.startsWith('#/about'), icon: 'sparkles' },
+    { label: 'Mock Test', route: '#/mock-test', match: (h) => h.startsWith('#/mock-test') || h.startsWith('#/quiz'), icon: 'help-circle' },
   ];
 
   root.SAC.renderNavbar = function () {
@@ -47,11 +46,9 @@
         </a>
         <nav class="nav-links" aria-label="Main Navigation">${navHtml}</nav>
         <div class="header-actions">
-          <button type="button" id="nav-search-btn" class="icon-btn" title="Search topics, formulas, flashcards (Ctrl+K)">
-            ${icon('search', 14)}<span class="kbd-hint">Ctrl+K</span>
-          </button>
-          <button type="button" id="nav-theme-btn" class="icon-btn" title="Switch to ${theme === 'dark' ? 'light' : 'dark'} mode" aria-label="Toggle theme">
-            ${theme === 'dark' ? icon('sun', 15) : icon('moon', 15)}
+          <button type="button" id="nav-search-btn" class="icon-btn search-trigger-btn" title="Search topics, formulas, flashcards (Ctrl+K)" aria-label="Open search">
+            <span class="search-trigger-left">${icon('search', 14, 'color:var(--accent);flex-shrink:0;')}<span class="search-placeholder-text">Search topics, formulas...</span></span>
+            <span class="kbd-hint">Ctrl+K</span>
           </button>
           <button type="button" id="nav-drawer-btn" class="icon-btn mobile-menu-btn" aria-label="Toggle navigation drawer">
             ${drawerOpen ? icon('x', 17) : icon('menu', 17)}
@@ -68,7 +65,6 @@
       btn.onclick = () => store.navigate(btn.dataset.route);
     });
     header.querySelector('#nav-search-btn').onclick = () => store.setSearchOpen(true);
-    header.querySelector('#nav-theme-btn').onclick = () => store.toggleTheme();
     header.querySelector('#nav-drawer-btn').onclick = () => store.toggleDrawer();
   };
 
@@ -80,7 +76,6 @@
     footer.innerHTML = `
       <div class="container" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;">
         <span>${escapeHtml(courseConfig.footer.copyright)}</span>
-        <span>Edit files in js/data/ to customize modules, notes, question papers, formulas, and quizzes.</span>
       </div>`;
   }
 
@@ -104,7 +99,7 @@
       pages.renderMindMap(main);
     } else if (route.startsWith('/flashcards')) {
       pages.renderFlashcards(main);
-    } else if (route.startsWith('/quiz')) {
+    } else if (route.startsWith('/quiz') || route.startsWith('/mock-test')) {
       pages.renderQuiz(main);
     } else if (route.startsWith('/pyq')) {
       pages.renderPyq(main);

@@ -171,6 +171,12 @@
                 <button type="button" id="home-graph-lab" class="btn">
                   ${icon('line-chart', 16, 'color:var(--accent);')}<span>Graph &amp; LPP Lab</span>
                 </button>
+                <button type="button" id="home-question-paper" class="btn">
+                  ${icon('file-text', 16, 'color:var(--success);')}<span>Question Paper</span>
+                </button>
+                <button type="button" id="home-mock-test" class="btn">
+                  ${icon('help-circle', 16, 'color:var(--warning);')}<span>Mock Test</span>
+                </button>
               </div>
             </div>
           </div>
@@ -239,10 +245,10 @@
             <h3 style="margin:0 0 6px;font-size:16px;">LaTeX Flashcards</h3>
             <p style="margin:0;font-size:13px;color:var(--text-secondary);">Active-recall flip cards with persistent mastery tracking.</p>
           </div>
-          <div class="card card-interactive home-tool-nav" data-route="/quiz" style="cursor:pointer;">
+          <div class="card card-interactive home-tool-nav" data-route="/mock-test" style="cursor:pointer;">
             ${icon('help-circle', 22, 'color:var(--warning);margin-bottom:10px;')}
-            <h3 style="margin:0 0 6px;font-size:16px;">Topic &amp; Module Quiz</h3>
-            <p style="margin:0;font-size:13px;color:var(--text-secondary);">MCQ drills with step-by-step KaTeX explanations &amp; streaks.</p>
+            <h3 style="margin:0 0 6px;font-size:16px;">Mock Test</h3>
+            <p style="margin:0;font-size:13px;color:var(--text-secondary);">20-question randomized Mock Test (5 per module) with explained solutions.</p>
           </div>
         </section>
 
@@ -271,6 +277,8 @@
 
     container.querySelector('#home-start-m1').onclick = () => store.navigate('/module/1');
     container.querySelector('#home-graph-lab').onclick = () => store.navigate('/graph-lab');
+    container.querySelector('#home-question-paper').onclick = () => store.navigate('/pyq');
+    container.querySelector('#home-mock-test').onclick = () => store.navigate('/mock-test');
     container.querySelector('#home-about-btn').onclick = () => store.navigate('/about');
     container.querySelectorAll('.mod-card-nav').forEach((card) => {
       card.onclick = () => store.navigate(`/module/${card.dataset.mod}`);
