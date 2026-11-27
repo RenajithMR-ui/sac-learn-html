@@ -11,10 +11,12 @@
     const { data, store, icon, renderMathText, escapeHtml } = root.SAC;
     const { pyqData } = data;
 
+    let launchedFromHome = false;
     if (store.state.paperLaunch) {
       yearFilter = store.state.paperLaunch.year || 'all';
       activePaperId = store.state.paperLaunch.id || null;
       store.state.paperLaunch = null;
+      launchedFromHome = Boolean(activePaperId);
     }
 
     const allPapers = pyqData.questionPapers;
@@ -114,7 +116,7 @@
             </div>
           </div>
           <div class="grid-3" style="${activePaper ? 'margin-bottom:20px;' : ''}">${papersHtml}</div>
-          ${paperViewerHtml ? `<div id="pyq-paper-viewer">${paperViewerHtml}</div>` : ''}
+          ${paperViewerHtml ? `<div id="pyq-paper-viewer" style="scroll-margin-top:84px;">${paperViewerHtml}</div>` : ''}
         </div>
         <div class="card" style="margin-bottom:22px;">
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
@@ -152,6 +154,14 @@
         const pid = card.dataset.paperid;
         activePaperId = activePaperId === pid ? null : pid;
         root.SAC.pages.renderPyq(container);
+        if (activePaperId) {
+          setTimeout(() => {
+            const viewer = container.querySelector('#pyq-paper-viewer');
+            if (viewer && viewer.scrollIntoView) {
+              viewer.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+          }, 60);
+        }
       };
     });
     const closeBtn = container.querySelector('.exam-close-btn');
@@ -176,6 +186,14 @@
     const lppBtn = container.querySelector('#pyq-lpp-launch');
     if (lppBtn) {
       lppBtn.onclick = () => store.openGraphLab({ mode: 'lpp', lppPresetIndex: 0 });
+    }
+    if (launchedFromHome) {
+      setTimeout(() => {
+        const viewer = container.querySelector('#pyq-paper-viewer');
+        if (viewer && viewer.scrollIntoView) {
+          viewer.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }, 60);
     }
   };
 })(window);
