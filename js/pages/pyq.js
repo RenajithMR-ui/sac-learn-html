@@ -77,7 +77,7 @@
         return `
           <div class="card">
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
-              <div style="display:flex;gap:8px;">
+              <div style="display:flex;flex-wrap:wrap;gap:8px;">
                 <span class="badge">Module ${q.moduleId}</span>
                 <span class="badge badge-muted">${escapeHtml(q.part)} · ${q.marks} Marks</span>
               </div>
@@ -129,7 +129,7 @@
         </div>
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
           <h2 style="margin:0;font-size:20px;">Model &amp; PYQ Practice Set</h2>
-          <select id="pyq-mod-sel" class="select" style="width:200px;">
+          <select id="pyq-mod-sel" class="select pyq-filter-select" style="width:200px;">
             <option value="all" ${moduleFilter === 'all' ? 'selected' : ''}>All 4 Modules</option>
             <option value="1" ${moduleFilter === '1' ? 'selected' : ''}>Module 1</option>
             <option value="2" ${moduleFilter === '2' ? 'selected' : ''}>Module 2</option>

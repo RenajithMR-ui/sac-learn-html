@@ -863,6 +863,30 @@ textarea {
   font-size: 13px;
 }
 
+.footer-credit {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-card);
+  font-size: 15px;
+  color: var(--text-secondary);
+  box-shadow: var(--shadow-sm);
+}
+
+.footer-credit-name {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  background: linear-gradient(135deg, var(--accent), #a855f7);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
 /* Year-Styled Question Papers (2024 vs 2025 Themes) */
 .qp-card-2024 {
   border-top: 3px solid #3b82f6;
@@ -934,7 +958,105 @@ textarea {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
+  flex-wrap: wrap;
   gap: 14px;
+}
+
+.exam-q-card > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.app-backdrop {
+  overflow-x: clip;
+}
+
+.katex-display {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 4px 0;
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 0 14px;
+  }
+
+  .card {
+    padding: 16px;
+  }
+
+  .callout {
+    padding: 12px 14px;
+  }
+
+  .badge {
+    max-width: 100%;
+    white-space: normal;
+  }
+
+  .mini-navbar {
+    width: 100%;
+  }
+
+  .mini-nav-btn {
+    flex: 1 1 auto;
+    justify-content: center;
+    padding: 7px 10px;
+    font-size: 12.5px;
+  }
+
+  .pyq-filter-select {
+    width: 100% !important;
+  }
+
+  .exam-sheet {
+    padding: 16px 14px;
+  }
+
+  .exam-sheet-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .exam-sheet-header h3 {
+    font-size: 18px !important;
+  }
+
+  .exam-sheet-header .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .exam-q-card {
+    flex-direction: column;
+    gap: 10px;
+    padding: 12px;
+  }
+
+  .exam-q-card > div {
+    width: 100%;
+  }
+
+  .qp-card {
+    padding: 15px;
+  }
+
+  .site-footer .container {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .footer-credit {
+    font-size: 14.5px;
+    padding: 7px 15px;
+  }
+
+  .footer-credit-name {
+    font-size: 15.5px;
+  }
 }
 
 .exam-or-divider {

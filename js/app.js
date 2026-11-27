@@ -74,8 +74,9 @@
     const { courseConfig } = root.SAC.data;
     const { escapeHtml } = root.SAC;
     footer.innerHTML = `
-      <div class="container" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+      <div class="container" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
         <span>${escapeHtml(courseConfig.footer.copyright)}</span>
+        <span class="footer-credit"><span>Developed by</span><strong class="footer-credit-name">Renajith M R</strong></span>
       </div>`;
   }
 
