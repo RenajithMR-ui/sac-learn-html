@@ -16,20 +16,20 @@
       <div class="container" style="padding-top:24px;">
         <div style="margin-bottom:20px;">
           <span class="badge" style="margin-bottom:6px;">Quick Revision · KaTeX Rendered</span>
-          <h1 style="margin:4px 0 6px;font-size:28px;">Formula &amp; Theorem Cheat Sheet</h1>
+          <h1 class="formula-page-title" style="margin:4px 0 6px;font-size:28px;">Formula &amp; Theorem Cheat Sheet</h1>
           <p style="margin:0;color:var(--text-secondary);">Pin must-know equations for last-minute exam revision or copy LaTeX expressions directly.</p>
         </div>
         <div class="card" style="margin-bottom:18px;padding:16px;">
           <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
-            <div style="position:relative;flex:1 1 240px;">
+            <div style="position:relative;flex:1 1 220px;min-width:0;">
               ${icon('search', 15, 'position:absolute;left:11px;top:12px;color:var(--text-muted);')}
               <input id="form-search" type="text" class="input" style="padding-left:34px;" placeholder="Filter formulas or theorems..." value="${escapeHtml(query)}" />
             </div>
-            <select id="form-mod-sel" class="select" style="width:210px;">
+            <select id="form-mod-sel" class="select formula-filter-select" style="width:210px;">
               <option value="all" ${moduleFilter === 'all' ? 'selected' : ''}>All 4 Modules</option>
               ${modulesData.map((m) => `<option value="${m.id}" ${moduleFilter === String(m.id) ? 'selected' : ''}>${escapeHtml(m.code)}: ${escapeHtml(m.title)}</option>`).join('')}
             </select>
-            <button type="button" id="form-pin-btn" class="btn btn-sm ${onlyPinned ? 'btn-primary' : ''}">
+            <button type="button" id="form-pin-btn" class="btn btn-sm formula-pin-btn ${onlyPinned ? 'btn-primary' : ''}">
               ${icon('pin', 14)}<span>Pinned (${pinnedFormulas.size})</span>
             </button>
           </div>
@@ -63,9 +63,9 @@
         .map((f) => {
           const isPinned = pinnedFormulas.has(f.id);
           return `
-            <div class="card" style="display:flex;flex-direction:column;gap:10px;">
-              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-                <div style="display:flex;gap:6px;align-items:center;">
+            <div class="card formula-card" style="display:flex;flex-direction:column;gap:10px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+                <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;min-width:0;">
                   <span class="badge">Module ${f.moduleId}</span>
                   <span class="badge badge-muted">${escapeHtml(f.category)}</span>
                 </div>

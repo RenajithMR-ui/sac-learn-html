@@ -1007,8 +1007,27 @@ textarea {
     font-size: 12.5px;
   }
 
-  .pyq-filter-select {
+  .pyq-filter-select,
+  .formula-filter-select {
     width: 100% !important;
+  }
+
+  .formula-pin-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .formula-page-title {
+    font-size: 22px !important;
+  }
+
+  .formula-card {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .formula-card h3 {
+    font-size: 16px !important;
   }
 
   .exam-sheet {
