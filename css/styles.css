@@ -971,10 +971,35 @@ textarea {
   overflow-x: clip;
 }
 
+.formula-math-wrap {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.math-display-box {
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+
+.math-display-box .katex-display {
+  display: inline-block;
+  min-width: 100%;
+  margin: 0;
+  overflow: visible;
+  text-align: center;
+}
+
 .katex-display {
   max-width: 100%;
   overflow-x: auto;
   overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
   padding: 4px 0;
 }
 
@@ -1007,27 +1032,107 @@ textarea {
     font-size: 12.5px;
   }
 
-  .pyq-filter-select,
-  .formula-filter-select {
-    width: 100% !important;
+  /* Formula Cheat Sheet mobile responsiveness */
+  .formula-page {
+    padding-top: 16px !important;
   }
 
-  .formula-pin-btn {
-    width: 100%;
-    justify-content: center;
+  .formula-page-header {
+    margin-bottom: 14px !important;
   }
 
   .formula-page-title {
     font-size: 22px !important;
+    line-height: 1.25;
+  }
+
+  .formula-page-subtitle {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .formula-filter-card {
+    padding: 12px !important;
+    margin-bottom: 14px !important;
+  }
+
+  .formula-filter-row {
+    flex-direction: column;
+    align-items: stretch !important;
+    gap: 10px !important;
+  }
+
+  .formula-filter-search {
+    flex: 1 1 auto !important;
+    width: 100%;
+  }
+
+  .formula-filter-search .input {
+    min-height: 42px;
+    font-size: 14.5px;
+  }
+
+  .pyq-filter-select,
+  .formula-filter-select {
+    width: 100% !important;
+    min-height: 42px;
+    font-size: 14px;
+  }
+
+  .formula-pin-btn {
+    width: 100%;
+    min-height: 42px;
+    justify-content: center;
+    font-size: 14px;
+    padding: 9px 14px;
+  }
+
+  .formula-grid {
+    gap: 14px;
   }
 
   .formula-card {
+    width: 100%;
+    max-width: 100%;
     min-width: 0;
+    padding: 14px !important;
     overflow-wrap: anywhere;
+  }
+
+  .formula-card-top {
+    align-items: flex-start !important;
+  }
+
+  .formula-card .icon-btn {
+    min-width: 38px;
+    min-height: 38px;
+    padding: 8px 10px;
   }
 
   .formula-card h3 {
     font-size: 16px !important;
+    line-height: 1.35;
+  }
+
+  .formula-card .math-display-box {
+    margin: 4px 0;
+    padding: 10px 12px;
+  }
+
+  .formula-card .math-display-box .katex {
+    font-size: 0.96em;
+  }
+
+  .formula-card-note {
+    font-size: 13.5px !important;
+    line-height: 1.55;
+  }
+
+  .formula-card .data-table-wrap,
+  .formula-card table {
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
   }
 
   .exam-sheet {

@@ -13,16 +13,16 @@
     const { pinnedFormulas } = store.state;
 
     container.innerHTML = `
-      <div class="container" style="padding-top:24px;">
-        <div style="margin-bottom:20px;">
+      <div class="container formula-page" style="padding-top:24px;">
+        <div class="formula-page-header" style="margin-bottom:20px;">
           <span class="badge" style="margin-bottom:6px;">Quick Revision · KaTeX Rendered</span>
           <h1 class="formula-page-title" style="margin:4px 0 6px;font-size:28px;">Formula &amp; Theorem Cheat Sheet</h1>
-          <p style="margin:0;color:var(--text-secondary);">Pin must-know equations for last-minute exam revision or copy LaTeX expressions directly.</p>
+          <p class="formula-page-subtitle" style="margin:0;color:var(--text-secondary);">Pin must-know equations for last-minute exam revision or copy LaTeX expressions directly.</p>
         </div>
-        <div class="card" style="margin-bottom:18px;padding:16px;">
-          <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
-            <div style="position:relative;flex:1 1 220px;min-width:0;">
-              ${icon('search', 15, 'position:absolute;left:11px;top:12px;color:var(--text-muted);')}
+        <div class="card formula-filter-card" style="margin-bottom:18px;padding:16px;">
+          <div class="formula-filter-row" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+            <div class="formula-filter-search" style="position:relative;flex:1 1 220px;min-width:0;">
+              ${icon('search', 15, 'position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--text-muted);pointer-events:none;')}
               <input id="form-search" type="text" class="input" style="padding-left:34px;" placeholder="Filter formulas or theorems..." value="${escapeHtml(query)}" />
             </div>
             <select id="form-mod-sel" class="select formula-filter-select" style="width:210px;">
@@ -59,17 +59,17 @@
         return;
       }
 
-      gridEl.innerHTML = `<div class="grid-2">${filtered
+      gridEl.innerHTML = `<div class="grid-2 formula-grid">${filtered
         .map((f) => {
           const isPinned = pinnedFormulas.has(f.id);
           return `
             <div class="card formula-card" style="display:flex;flex-direction:column;gap:10px;">
-              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
-                <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;min-width:0;">
+              <div class="formula-card-top" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+                <div class="formula-card-badges" style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;min-width:0;flex:1 1 auto;">
                   <span class="badge">Module ${f.moduleId}</span>
                   <span class="badge badge-muted">${escapeHtml(f.category)}</span>
                 </div>
-                <div style="display:flex;gap:6px;">
+                <div class="formula-card-actions" style="display:flex;gap:6px;flex-shrink:0;">
                   <button type="button" data-copy="${f.id}" class="icon-btn form-copy-btn" title="Copy LaTeX">
                     ${copiedId === f.id ? icon('check', 14, 'color:var(--success);') : icon('copy', 14)}
                   </button>
@@ -79,8 +79,8 @@
                 </div>
               </div>
               <h3 style="margin:0;font-size:17px;">${escapeHtml(f.title)}</h3>
-              ${renderMathText(`$$${f.latex}$$`)}
-              <p style="margin:0;font-size:13.5px;color:var(--text-secondary);">${escapeHtml(f.note)}</p>
+              <div class="formula-math-wrap">${renderMathText(`$$${f.latex}$$`)}</div>
+              <p class="formula-card-note" style="margin:0;font-size:13.5px;color:var(--text-secondary);">${escapeHtml(f.note)}</p>
             </div>`;
         })
         .join('')}</div>`;
