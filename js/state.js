@@ -2,10 +2,10 @@
   root.SAC = root.SAC || {};
 
   const STORAGE_KEYS = {
-    theme: 'sac_learn_theme',
-    mastered: 'sac_learn_mastered_cards',
-    completedTopics: 'sac_learn_completed_topics',
-    pinnedFormulas: 'sac_learn_pinned_formulas',
+    theme: 'sac_learn_gamat101_theme',
+    mastered: 'sac_learn_gamat101_mastered_cards',
+    completedTopics: 'sac_learn_gamat101_completed_topics',
+    pinnedFormulas: 'sac_learn_gamat101_pinned_formulas',
   };
 
   function readSet(key) {

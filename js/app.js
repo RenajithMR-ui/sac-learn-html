@@ -50,6 +50,9 @@
             <span class="search-trigger-left">${icon('search', 14, 'color:var(--accent);flex-shrink:0;')}<span class="search-placeholder-text">Search topics, formulas...</span></span>
             <span class="kbd-hint">Ctrl+K</span>
           </button>
+          <button type="button" id="nav-theme-btn" class="icon-btn theme-toggle-btn" title="${theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}" aria-label="${theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}">
+            ${theme === 'dark' ? icon('sun', 15) : icon('moon', 15)}
+          </button>
           <button type="button" id="nav-drawer-btn" class="icon-btn mobile-menu-btn" aria-label="Toggle navigation drawer">
             ${drawerOpen ? icon('x', 17) : icon('menu', 17)}
           </button>
@@ -65,6 +68,7 @@
       btn.onclick = () => store.navigate(btn.dataset.route);
     });
     header.querySelector('#nav-search-btn').onclick = () => store.setSearchOpen(true);
+    header.querySelector('#nav-theme-btn').onclick = () => store.toggleTheme();
     header.querySelector('#nav-drawer-btn').onclick = () => store.toggleDrawer();
   };
 

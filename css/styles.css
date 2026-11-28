@@ -319,15 +319,28 @@ textarea {
   text-overflow: ellipsis;
 }
 
-@media (max-width: 1260px) {
+@media (max-width: 1360px) {
+  .header-inner {
+    gap: 8px;
+  }
+  .nav-pill {
+    padding: 6px 8px;
+    gap: 5px;
+    font-size: 12px;
+  }
   .search-trigger-btn {
-    min-width: 155px;
+    min-width: 120px;
+    max-width: 155px;
+  }
+  .kbd-hint {
+    display: none;
   }
 }
 
 @media (max-width: 1120px) {
   .search-trigger-btn {
-    min-width: 230px;
+    min-width: 220px;
+    max-width: 280px;
   }
 }
 
